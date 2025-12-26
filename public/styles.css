@@ -1,0 +1,177 @@
+/* ===== Theme tokens ===== */
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f3f4f6;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+
+  --accent: #4f46e5;
+  --danger: #ef4444;
+  --ok: #16a34a;
+
+  --input-bg: #ffffff;
+  --field-bg: #f8fafc;     /* для крупных полей (text-target, прогресс-бар трек) */
+  --shadow: 0 2px 18px rgba(17, 24, 39, 0.08);
+
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root.dark {
+  --bg: #0f1115;
+  --surface: #12141a;
+  --surface-2: #0c0e12;
+  --text: #e6e7e8;
+  --muted: #9aa0a6;
+  --border: #23262b;
+
+  --accent: #5562ff;
+  --danger: #ef4444;
+  --ok: #22c55e;
+
+  --input-bg: #0c0e12;
+  --field-bg: #0c0e12;
+  --shadow: 0 2px 18px rgba(0, 0, 0, 0.32);
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+a { color: currentColor; text-decoration: none; opacity: .9; }
+a:hover { opacity: 1; }
+a.active { color: var(--accent); }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 16px; }
+
+/* ===== Layout ===== */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 16px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.logo { font-weight: 800; }
+
+.nav { display: flex; gap: 10px; flex: 1; flex-wrap: wrap; }
+.nav a { padding: 6px 8px; border-radius: 8px; }
+.nav a:hover { background: color-mix(in oklab, var(--surface-2), transparent 15%); }
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ===== UI ===== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.row { display: flex; gap: 16px; flex-wrap: wrap; }
+.col { flex: 1 1 300px; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.small { font-size: 13px; color: var(--muted); }
+
+.btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.btn.secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn.danger { background: var(--danger); }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+
+.input, .select, .textarea {
+  width: 100%;
+  background: var(--input-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  background: color-mix(in oklab, var(--surface-2), transparent 30%);
+}
+
+.kpi { font-size: 28px; font-weight: 900; }
+
+.progress {
+  width: 100%;
+  height: 10px;
+  background: var(--field-bg);         /* важно: больше не жёстко чёрный */
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress > span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), color-mix(in oklab, var(--accent), white 35%));
+}
+
+.text-target {
+  font-family: var(--mono);
+  font-size: 18px;
+  line-height: 1.6;
+  background: var(--field-bg);         /* важно: больше не жёстко чёрный */
+  color: var(--text);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  min-height: 140px;
+  user-select: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.text-ok { color: color-mix(in oklab, var(--muted), var(--text) 35%); }
+.text-caret { background: color-mix(in oklab, var(--accent), transparent 78%); border-bottom: 2px solid var(--accent); }
+.text-err { color: #ff6b6b; text-decoration: underline wavy #ff6b6b; }
+
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { border-bottom: 1px solid var(--border); padding: 10px; text-align: left; }
+.table th { color: var(--muted); font-weight: 700; }
+
+@media (max-width: 800px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .nav { display: none; }
+}
